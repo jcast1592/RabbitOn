@@ -32,10 +32,15 @@ import com.javisoft.rabbiton.ui.components.EventCreationMenu
 import com.javisoft.rabbiton.ui.components.FloatingActionEvent
 import com.javisoft.rabbiton.ui.settings.SettingsScreen
 import com.javisoft.rabbiton.ui.statistics.StatisticsScreen
+import java.time.LocalDate
 
 @Composable
 fun AppNavigation(navController: NavHostController) {
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
+
+    var selectedDate by remember {
+        mutableStateOf(LocalDate.now())
+    }
 
     var isFabExpanded by remember {
         mutableStateOf(false)
@@ -103,7 +108,8 @@ fun AppNavigation(navController: NavHostController) {
                             contentDescription = "Statistics"
                         )
                     },
-                    label = { Text("Statistics") }
+                    label = { Text("Statistics") },
+                    enabled = false
                 )
                 NavigationBarItem(
                     selected = navController.currentDestination?.route == SETTINGS,
@@ -114,7 +120,8 @@ fun AppNavigation(navController: NavHostController) {
                             contentDescription = "Settings"
                         )
                     },
-                    label = { Text("Settings") }
+                    label = { Text("Settings") },
+                    enabled = false
                 )
             }
         }
@@ -124,13 +131,22 @@ fun AppNavigation(navController: NavHostController) {
             startDestination = CALENDAR,
             modifier = Modifier.padding(innerPadding)
         ) {
-            composable(CALENDAR) { CalendarScreen() }
+            composable(CALENDAR) {
+                CalendarScreen(
+                    selectedDate = selectedDate,
+                    onDateSelected = { date -> selectedDate = date }
+                )
+            }
             composable(STATISTICS) { StatisticsScreen() }
             composable(SETTINGS) { SettingsScreen() }
         }
 
-        ModalBottomSheetEvent(selectedTypeEvent, onSelectedEventTypeChanged = { selectedType ->
-            selectedTypeEvent = selectedType
-        })
+        ModalBottomSheetEvent(
+            selectedEventType = selectedTypeEvent,
+            selectedDate = selectedDate,
+            onSelectedEventTypeChanged = { selectedType ->
+                selectedTypeEvent = selectedType
+            }
+        )
     }
 }

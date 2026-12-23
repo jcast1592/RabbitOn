@@ -3,30 +3,21 @@ package com.javisoft.rabbiton.ui.calendar
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import java.time.LocalDate
 
 @Composable
-fun CalendarScreen() {
-
-    var selectedDate by remember {
-        mutableStateOf(LocalDate.now())
-    }
-
+fun CalendarScreen(
+    selectedDate: LocalDate,
+    onDateSelected: (LocalDate) -> Unit
+) {
     Column(
         modifier = Modifier.verticalScroll(rememberScrollState())
     ) {
         EventsCalendar(
             selectedDate = selectedDate,
-            onDateSelected = { date ->
-                selectedDate = date
-            }
+            onDateSelected = onDateSelected
         )
         EmptyStateCard()
     }

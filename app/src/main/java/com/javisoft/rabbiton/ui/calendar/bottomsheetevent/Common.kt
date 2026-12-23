@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,7 +26,42 @@ import com.javisoft.rabbiton.model.SexualPractice
 import com.javisoft.rabbiton.model.getName
 import com.javisoft.rabbiton.ui.components.FormChip
 import com.javisoft.rabbiton.ui.components.OtherOptionField
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 
+
+@Composable
+fun EventFormDate(selectedDate: LocalDate) {
+    val formattedDate = selectedDate.format(
+        DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
+            .withLocale(LocalLocale.current.platformLocale)
+    )
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.End,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = "Selected date: ",
+            style = MaterialTheme.typography.titleSmall,
+            textAlign = TextAlign.End,
+            modifier = Modifier
+                .padding(vertical = 4.dp)
+        )
+        Text(
+            text = formattedDate,
+            style = MaterialTheme.typography.titleMedium,
+            textAlign = TextAlign.End,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier
+                .padding(vertical = 4.dp)
+        )
+    }
+}
 
 @Composable
 fun SexualPractices() {

@@ -12,6 +12,7 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.ElevatedFilterChip
 import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -152,4 +153,9 @@ fun OtherOptionField(
             lineLimits = TextFieldLineLimits.SingleLine
         )
     }
+}
+
+@Composable
+fun TitleDivider() {
+    HorizontalDivider(thickness = 1.dp)
 }
