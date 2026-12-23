@@ -22,9 +22,11 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.javisoft.rabbiton.ui.components.FormSubtitle
 import com.javisoft.rabbiton.ui.components.FormTitle
+import com.javisoft.rabbiton.ui.components.TitleDivider
+import java.time.LocalDate
 
 @Composable
-fun MasturbationContent() {
+fun MasturbationContent(selectedDate: LocalDate) {
     val scrollState = rememberScrollState()
     Column(
         modifier = Modifier
@@ -36,10 +38,12 @@ fun MasturbationContent() {
         horizontalAlignment = Alignment.Start
     ) {
         FormTitle("Masturbation")
+        EventFormDate(selectedDate)
+        TitleDivider()
         Spacer(modifier = Modifier.padding(8.dp))
 
         FormSubtitle("Duration")
-        DurationMinutesInput { duration ->
+        DurationMinutesInput { _ ->
             // Handle duration change
         }
         Spacer(modifier = Modifier.padding(8.dp))

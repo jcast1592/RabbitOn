@@ -24,9 +24,11 @@ import com.javisoft.rabbiton.ui.components.FormChip
 import com.javisoft.rabbiton.ui.components.FormSubtitle
 import com.javisoft.rabbiton.ui.components.FormTitle
 import com.javisoft.rabbiton.ui.components.OtherOptionField
+import com.javisoft.rabbiton.ui.components.TitleDivider
+import java.time.LocalDate
 
 @Composable
-fun CruisingContent() {
+fun CruisingContent(selectedDate: LocalDate) {
     val scrollState = rememberScrollState()
     Column(
         modifier = Modifier
@@ -38,6 +40,8 @@ fun CruisingContent() {
         horizontalAlignment = Alignment.Start
     ) {
         FormTitle("Cruising")
+        EventFormDate(selectedDate)
+        TitleDivider()
         Spacer(modifier = Modifier.padding(8.dp))
 
         FormSubtitle("Practices")
