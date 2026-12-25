@@ -4,7 +4,10 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
+import com.javisoft.rabbiton.data.masturbation.MasturbationDao
 import com.javisoft.rabbiton.model.EventCreationType
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -12,16 +15,24 @@ import java.time.LocalDate
 fun ModalBottomSheetEvent(
     selectedEventType: EventCreationType?,
     selectedDate: LocalDate,
-    onSelectedEventTypeChanged: (EventCreationType?) -> Unit
+    onSelectedEventTypeChanged: (EventCreationType?) -> Unit,
+    masturbationDao: MasturbationDao
 ) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val scope = rememberCoroutineScope()
+    val onSubmitComplete: () -> Unit = {
+        scope.launch {
+            sheetState.hide()
+            onSelectedEventTypeChanged(null)
+        }
+    }
+
     selectedEventType?.let { eventType ->
         ModalBottomSheet(
             onDismissRequest = {
                 onSelectedEventTypeChanged(null)
             },
-            sheetState = rememberModalBottomSheetState(
-                skipPartiallyExpanded = true
-            )
+            sheetState = sheetState
         ) {
             when (eventType) {
                 EventCreationType.SEXUAL_INTERCOURSE -> {
@@ -33,7 +44,11 @@ fun ModalBottomSheetEvent(
                 }
 
                 EventCreationType.MASTURBATION -> {
-                    MasturbationContent(selectedDate)
+                    MasturbationContent(
+                        selectedDate,
+                        masturbationDao,
+                        onSubmitComplete
+                    )
                 }
             }
         }
