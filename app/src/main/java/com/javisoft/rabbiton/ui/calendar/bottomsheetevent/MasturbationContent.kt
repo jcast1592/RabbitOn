@@ -23,8 +23,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.javisoft.rabbiton.data.masturbation.MasturbationDao
-import com.javisoft.rabbiton.data.masturbation.toEntity
 import com.javisoft.rabbiton.model.AdditionalItem
 import com.javisoft.rabbiton.model.Masturbation
 import com.javisoft.rabbiton.ui.components.FormSubtitle
@@ -38,7 +36,7 @@ import kotlin.time.Duration.Companion.minutes
 @Composable
 fun MasturbationContent(
     selectedDate: LocalDate,
-    masturbationDao: MasturbationDao,
+    onSaveMasturbation: suspend (Masturbation) -> Unit,
     onSubmitComplete: () -> Unit
 ) {
     var selectedAdditionalItems by remember {
@@ -100,7 +98,7 @@ fun MasturbationContent(
                     notes = null
                 )
                 coroutineScope.launch {
-                    masturbationDao.insert(event.toEntity())
+                    onSaveMasturbation(event)
                     onSubmitComplete()
                 }
             },

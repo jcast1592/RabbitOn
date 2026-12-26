@@ -26,6 +26,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import com.javisoft.rabbiton.R
 import com.javisoft.rabbiton.data.RabbitOnDatabase
 import com.javisoft.rabbiton.data.masturbation.MasturbationDao
+import com.javisoft.rabbiton.data.masturbation.toEntity
 import com.javisoft.rabbiton.model.EventCreationType
 import com.javisoft.rabbiton.navigation.Destinations.CALENDAR
 import com.javisoft.rabbiton.navigation.Destinations.SETTINGS
@@ -165,7 +166,9 @@ fun AppNavigation(navController: NavHostController) {
             onSelectedEventTypeChanged = { selectedType ->
                 selectedTypeEvent = selectedType
             },
-            masturbationDao = masturbationDao
+            onSaveMasturbation = { event ->
+                masturbationDao.insert(event.toEntity())
+            }
         )
     }
 }

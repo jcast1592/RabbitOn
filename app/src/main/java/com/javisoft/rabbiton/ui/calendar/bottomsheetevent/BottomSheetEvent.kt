@@ -5,8 +5,8 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
-import com.javisoft.rabbiton.data.masturbation.MasturbationDao
 import com.javisoft.rabbiton.model.EventCreationType
+import com.javisoft.rabbiton.model.Masturbation
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
@@ -16,7 +16,7 @@ fun ModalBottomSheetEvent(
     selectedEventType: EventCreationType?,
     selectedDate: LocalDate,
     onSelectedEventTypeChanged: (EventCreationType?) -> Unit,
-    masturbationDao: MasturbationDao
+    onSaveMasturbation: suspend (Masturbation) -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
@@ -45,9 +45,9 @@ fun ModalBottomSheetEvent(
 
                 EventCreationType.MASTURBATION -> {
                     MasturbationContent(
-                        selectedDate,
-                        masturbationDao,
-                        onSubmitComplete
+                        selectedDate = selectedDate,
+                        onSaveMasturbation = onSaveMasturbation,
+                        onSubmitComplete = onSubmitComplete
                     )
                 }
             }
