@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -162,19 +163,22 @@ fun Participants() {
 }
 
 @Composable
-fun SubmitButton() {
+fun SubmitButton(onSubmit: () -> Unit, enabled: Boolean = false) {
     Button(
         modifier = Modifier.fillMaxWidth(),
-        onClick = { /*TODO*/ }
+        enabled = enabled,
+        onClick = onSubmit
     ) {
         Text("Submit")
     }
 }
 
 @Composable
-fun AdditionalItems() {
-    var selectedAdditionalItems by remember { mutableStateOf(setOf<AdditionalItem>()) }
-    val otherTextFieldState = rememberTextFieldState()
+fun AdditionalItems(
+    selectedAdditionalItems: Set<AdditionalItem>,
+    onSelectionChanged: (Set<AdditionalItem>) -> Unit,
+    otherTextFieldState: TextFieldState
+) {
     val otherSelected = AdditionalItem.OTHER in selectedAdditionalItems
 
     FlowRow(
@@ -188,11 +192,12 @@ fun AdditionalItems() {
                 chipSelected = isAdditionalItemSelected,
                 chipText = additionalItem.getName(),
                 selectedChanged = {
-                    selectedAdditionalItems = if (isAdditionalItemSelected) {
+                    val updatedItems = if (isAdditionalItemSelected) {
                         selectedAdditionalItems - additionalItem
                     } else {
                         selectedAdditionalItems + additionalItem
                     }
+                    onSelectionChanged(updatedItems)
                 }
             )
         }

@@ -10,18 +10,23 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.javisoft.rabbiton.R
+import com.javisoft.rabbiton.data.RabbitOnDatabase
+import com.javisoft.rabbiton.data.masturbation.MasturbationDao
+import com.javisoft.rabbiton.data.masturbation.toEntity
 import com.javisoft.rabbiton.model.EventCreationType
 import com.javisoft.rabbiton.navigation.Destinations.CALENDAR
 import com.javisoft.rabbiton.navigation.Destinations.SETTINGS
@@ -48,6 +53,20 @@ fun AppNavigation(navController: NavHostController) {
 
     var selectedTypeEvent by remember {
         mutableStateOf<EventCreationType?>(null)
+    }
+
+    val appContext = LocalContext.current.applicationContext
+    val masturbationDao: MasturbationDao = remember(appContext) {
+        RabbitOnDatabase.getDatabase(appContext).masturbationDao()
+    }
+
+    // TODO("This is for testing purposes, it will be removed")
+    LaunchedEffect(masturbationDao) {
+        val dateToRead = selectedDate.toString()
+        val records = masturbationDao.getMasturbationsByDate(dateToRead)
+        records.forEach {
+            Log.d("AppNavigation", "Records for $dateToRead: $it")
+        }
     }
 
     Scaffold(
@@ -146,6 +165,9 @@ fun AppNavigation(navController: NavHostController) {
             selectedDate = selectedDate,
             onSelectedEventTypeChanged = { selectedType ->
                 selectedTypeEvent = selectedType
+            },
+            onSaveMasturbation = { event ->
+                masturbationDao.insert(event.toEntity())
             }
         )
     }

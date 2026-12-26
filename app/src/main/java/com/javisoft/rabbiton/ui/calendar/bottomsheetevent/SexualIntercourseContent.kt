@@ -1,5 +1,6 @@
 package com.javisoft.rabbiton.ui.calendar.bottomsheetevent
 
+import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -60,7 +61,11 @@ fun SexualIntercourseContent(selectedDate: LocalDate) {
         Participants()
         Spacer(modifier = Modifier.padding(8.dp))
 
-        SubmitButton()
+        SubmitButton(
+            onSubmit = {
+                Log.d("SexualIntercourseContent", "Submit button clicked")
+            },
+        )
 
         Spacer(modifier = Modifier.padding(8.dp))
     }
