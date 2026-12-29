@@ -8,6 +8,8 @@ data class Cruising(
     val protectionType: Set<ProtectionType>,
     val cruisingPlace: Set<CruisingPlace>,
     val participantCount: Int,
+    val otherPracticeDescription: String? = null,
+    val otherPlacesDescription: String? = null,
     override val id: Long,
     override val date: LocalDate,
     override val time: LocalTime,

@@ -82,7 +82,7 @@ fun MasturbationContent(
         val isValidDuration = durationMinutes in 5..90
         SubmitButton(
             onSubmit = {
-                val otherDescription =
+                val otherItemDescription =
                     if (AdditionalItem.OTHER in selectedAdditionalItems) {
                         otherTextFieldState.text.toString().trim().takeIf { it.isNotBlank() }
                     } else {
@@ -94,7 +94,7 @@ fun MasturbationContent(
                     time = LocalTime.now(),
                     duration = durationMinutes.toLong().minutes,
                     additionalItems = selectedAdditionalItems,
-                    otherItemDescription = otherDescription,
+                    otherItemDescription = otherItemDescription,
                     notes = null
                 )
                 coroutineScope.launch {

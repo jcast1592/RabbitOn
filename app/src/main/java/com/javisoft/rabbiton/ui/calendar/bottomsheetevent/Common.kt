@@ -7,16 +7,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
@@ -65,10 +62,13 @@ fun EventFormDate(selectedDate: LocalDate) {
 }
 
 @Composable
-fun SexualPractices() {
-    var selectedPractices by remember { mutableStateOf(setOf<SexualPractice>()) }
-    val otherTextFieldState = rememberTextFieldState()
-    val otherSelected = SexualPractice.OTHER in selectedPractices
+fun SexualPractices(
+    selectedSexualPractices: Set<SexualPractice>,
+    onSelectionChanged: (Set<SexualPractice>) -> Unit,
+    otherSexualPracticesTextFieldState: TextFieldState
+) {
+
+    val otherSelected = SexualPractice.OTHER in selectedSexualPractices
 
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
@@ -76,21 +76,22 @@ fun SexualPractices() {
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         SexualPractice.entries.forEach { practice ->
-            val isPracticeSelected: Boolean = practice in selectedPractices
+            val isPracticeSelected: Boolean = practice in selectedSexualPractices
             FormChip(
                 chipSelected = isPracticeSelected,
                 chipText = practice.getName(),
                 selectedChanged = {
-                    selectedPractices = if (isPracticeSelected) {
-                        selectedPractices - practice
+                    val updatedItems = if (isPracticeSelected) {
+                        selectedSexualPractices - practice
                     } else {
-                        selectedPractices + practice
+                        selectedSexualPractices + practice
                     }
+                    onSelectionChanged(updatedItems)
                 }
             )
         }
         OtherOptionField(
-            otherTextFieldState = otherTextFieldState,
+            otherTextFieldState = otherSexualPracticesTextFieldState,
             isOtherSelected = otherSelected,
             otherTextFieldMessage = "Which other practice?"
         )
@@ -99,8 +100,10 @@ fun SexualPractices() {
 
 
 @Composable
-fun SexualProtections() {
-    var selectedProtections by remember { mutableStateOf(setOf<ProtectionType>()) }
+fun SexualProtections(
+    selectedProtections: Set<ProtectionType>,
+    onSelectionChanged: (Set<ProtectionType>) -> Unit
+) {
 
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
@@ -113,11 +116,12 @@ fun SexualProtections() {
                 chipSelected = isProtectionSelected,
                 chipText = protectionType.getName(),
                 selectedChanged = {
-                    selectedProtections = if (isProtectionSelected) {
+                    val updatedItems = if (isProtectionSelected) {
                         selectedProtections - protectionType
                     } else {
                         selectedProtections + protectionType
                     }
+                    onSelectionChanged(updatedItems)
                 }
             )
         }
@@ -126,18 +130,18 @@ fun SexualProtections() {
 
 
 @Composable
-fun Participants() {
+fun Participants(onSelectionChanged: (Int ) -> Unit) {
 
     val radioOptions = listOf(
-        "1 Participant",
-        "Two Participants",
-        "Three to Five Participants",
-        "More than Five Participants"
+        "1 Just myself",
+        "2 Participants",
+        "3 Participants",
+        "More than 4 Participants"
     )
 
     val (selectedOption, onOptionSelected) = remember { mutableStateOf(radioOptions[0]) }
 
-    radioOptions.forEach { text ->
+    radioOptions.forEachIndexed { index, text ->
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -150,7 +154,9 @@ fun Participants() {
         ) {
             RadioButton(
                 selected = (text == selectedOption),
-                onClick = null
+                onClick = {
+                    onSelectionChanged(index + 1)
+                }
             )
             Text(
                 text = text,
