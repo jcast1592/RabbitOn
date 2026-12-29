@@ -5,6 +5,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
+import com.javisoft.rabbiton.model.Cruising
 import com.javisoft.rabbiton.model.EventCreationType
 import com.javisoft.rabbiton.model.Masturbation
 import kotlinx.coroutines.launch
@@ -16,7 +17,8 @@ fun ModalBottomSheetEvent(
     selectedEventType: EventCreationType?,
     selectedDate: LocalDate,
     onSelectedEventTypeChanged: (EventCreationType?) -> Unit,
-    onSaveMasturbation: suspend (Masturbation) -> Unit
+    onSaveMasturbation: suspend (Masturbation) -> Unit,
+    onSaveCruising: suspend (Cruising) -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
@@ -40,7 +42,11 @@ fun ModalBottomSheetEvent(
                 }
 
                 EventCreationType.CRUISING -> {
-                    CruisingContent(selectedDate)
+                    CruisingContent(
+                        selectedDate = selectedDate,
+                        onSaveCruising = onSaveCruising,
+                        onSubmitComplete = onSubmitComplete
+                    )
                 }
 
                 EventCreationType.MASTURBATION -> {

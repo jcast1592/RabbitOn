@@ -25,6 +25,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.javisoft.rabbiton.R
 import com.javisoft.rabbiton.data.RabbitOnDatabase
+import com.javisoft.rabbiton.data.cruising.CruisingDao
+import com.javisoft.rabbiton.data.cruising.toEntity
 import com.javisoft.rabbiton.data.masturbation.MasturbationDao
 import com.javisoft.rabbiton.data.masturbation.toEntity
 import com.javisoft.rabbiton.model.EventCreationType
@@ -59,13 +61,21 @@ fun AppNavigation(navController: NavHostController) {
     val masturbationDao: MasturbationDao = remember(appContext) {
         RabbitOnDatabase.getDatabase(appContext).masturbationDao()
     }
+    val cruisingDao: CruisingDao = remember(appContext) {
+        RabbitOnDatabase.getDatabase(appContext).cruisingDao()
+    }
 
     // TODO("This is for testing purposes, it will be removed")
     LaunchedEffect(masturbationDao) {
         val dateToRead = selectedDate.toString()
-        val records = masturbationDao.getMasturbationsByDate(dateToRead)
-        records.forEach {
-            Log.d("AppNavigation", "Records for $dateToRead: $it")
+        val masturbationRecord = masturbationDao.getMasturbationsByDate(dateToRead)
+        val cruisingRecord = cruisingDao.getCruisingsByDate(dateToRead)
+        masturbationRecord.forEach {
+            Log.d("AppNavigation", "Records for masturbation $dateToRead: $it")
+        }
+        Log.d("AppNavigation", "--------------------------------")
+        cruisingRecord.forEach {
+            Log.d("AppNavigation", "Records for cruising $dateToRead: $it")
         }
     }
 
@@ -168,6 +178,9 @@ fun AppNavigation(navController: NavHostController) {
             },
             onSaveMasturbation = { event ->
                 masturbationDao.insert(event.toEntity())
+            },
+            onSaveCruising = { event ->
+                cruisingDao.insert(event.toEntity())
             }
         )
     }
